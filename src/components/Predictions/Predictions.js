@@ -16,11 +16,15 @@ export default function Predictions() {
 
   const loadData = async () => {
     const [matchesData, predsData] = await Promise.all([
-      predictionService.getMatches(),
+      predictionService.getTodayMatches(),
       predictionService.getMyPredictions(),
     ]);
-    setMatches(matchesData);
-    setMyPredictions(predsData);
+
+    const safeMatches = Array.isArray(matchesData) ? matchesData : [];
+    const safePreds = Array.isArray(predsData) ? predsData : [];
+
+    setMatches(safeMatches);
+    setMyPredictions(safePreds);
 
     // Inicializar marcadores con lo que ya predijo o en 0
     const initialScores = {};

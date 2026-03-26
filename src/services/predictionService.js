@@ -1,12 +1,35 @@
 const API_URL = process.env.REACT_APP_API_URL;
 
+// Helper para obtener headers consistentes
 const getHeaders = () => ({
   "Content-Type": "application/json",
   "Authorization": `Bearer ${localStorage.getItem("token")}`
 });
 
+// Función centralizada para manejar la respuesta y evitar el error de JSON vacío
+const handleResponse = async (res) => {
+  if (!res.ok) {
+    // Si el servidor responde con un error (400, 401, 500, etc)
+    const errorText = await res.text();
+    throw new Error(`Error ${res.status}: ${errorText || "Error desconocido"}`);
+  }
+
+  // Verificamos si hay contenido antes de intentar parsear JSON
+  const contentType = res.headers.get("content-type");
+  if (res.status !== 204 && contentType && contentType.includes("application/json")) {
+    return res.json();
+  }
+
+  // Si no hay contenido (Status 204) o no es JSON, devolvemos un array vacío por defecto
+  return [];
+};
+
+// --- Funciones Exportadas ---
+
 export const getMatches = () => 
-  fetch(`${API_URL}/matches`, { headers: getHeaders() }).then(res => res.json());
+  fetch(`${API_URL}/matches`, { 
+    headers: getHeaders() 
+  }).then(handleResponse);
 
 export const postPrediction = (matchId, homeGoals, awayGoals) =>
   fetch(`${API_URL}/predictions`, {
@@ -17,15 +40,15 @@ export const postPrediction = (matchId, homeGoals, awayGoals) =>
         predictedHomeGoals: homeGoals, 
         predictedAwayGoals: awayGoals 
     })
-  }).then(res => {
-      if (!res.ok) throw new Error("No se pudo guardar la predicción");
-      return res.json();
-  });
+  }).then(handleResponse);
 
 export const getMyPredictions = () =>
-  fetch(`${API_URL}/predictions/my`, { headers: getHeaders() }).then(res => res.json());
+  fetch(`${API_URL}/predictions/my`, { 
+    headers: getHeaders() 
+  }).then(handleResponse);
 
 export const getTodayMatches = () => 
-  fetch(`${process.env.REACT_APP_API_URL}/predictions/today`, { 
+  fetch(`${API_URL}/predictions/today`, { 
     headers: getHeaders() 
-  }).then(res => res.json());
+  }).then(handleResponse);
+  
