@@ -1,23 +1,25 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Node modules (carpeta que se genera con npm install)
+node_modules/
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.js
+# Archivos de entorno con variables sensibles
+.env
 
-# testing
-/coverage
+# Archivos de lock (si quieres ignorar package-lock.json)
+package-lock.json
 
-# production
-/build
-
-# misc
-.DS_Store
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
+# Archivos de log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Build output
+/build
+/dist
+
+# Archivos estáticos generados o temporales
+.DS_Store
+*.bak
+*.tmp
+
+# Archivos de sistema Windows
+Thumbs.db

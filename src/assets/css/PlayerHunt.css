@@ -1,0 +1,437 @@
+/* src\assets\css\PlayerHunt.css */
+
+.market-title {
+  color: #ffffff; /* Texto en blanco según solicitaste */
+  text-align: center;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+/* Contenedor de la barra */
+.budget-visual-container {
+  width: 100%;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* La barra de progreso con transiciones de color */
+.budget-progress-bar {
+  height: 100%;
+  transition: width 0.5s ease-in-out, background-color 0.5s ease;
+  border-radius: 10px;
+}
+
+/* Colores Dinámicos de la barra */
+.bg-success {
+  background: linear-gradient(90deg, #2ecc71, #27ae60); /* Verde */
+}
+
+.bg-warning {
+  background: linear-gradient(90deg, #f1c40f, #f39c12); /* Amarillo */
+}
+
+.bg-danger {
+  background: linear-gradient(90deg, #e74c3c, #c0392b); /* Rojo */
+}
+
+.hunt-container {
+    max-width: 1600px; /* Limita el ancho en monitores ultra-wide */
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Barra de Presupuesto Estilizada */
+.budget-bar {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.budget-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* Layout: Volvemos a un tamaño más grande para el mercado */
+.game-layout {
+    margin: 0 auto; 
+    display: grid;
+    /* En pantallas grandes, divide el espacio. En pequeñas, apila */
+    grid-template-columns: 1fr 400px; 
+    gap: 20px;
+    width: 100%;
+    max-width: 1400px;
+}
+
+@media (max-width: 1100px) {
+    .game-layout {
+        grid-template-columns: 1fr; /* Una sola columna: Cancha arriba, mercado abajo */
+        padding: 10px;
+    }
+    
+    .market-panel {
+        height: auto; /* Que no mida 81vh en móvil, sino que crezca con el contenido */
+        max-height: 600px;
+    }
+}
+
+/* --- CANCHA DE JUEGO (LIMPIA) --- */
+.soccer-pitch {
+    background-image: url('../images/campo-futbol.avif');
+    background-size: cover; /* Obliga a la imagen a encajar exactamente */
+    background-repeat: no-repeat;
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    border-radius: 15px;
+    
+    /* CAMBIO CLAVE: Relación de aspecto en lugar de altura fija */
+    width: 100%;
+    aspect-ratio: 2 / 3; /* Mantiene la forma de la cancha sin importar el ancho */
+    max-height: 85vh; /* Evita que se salga de la pantalla hacia abajo */
+    
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    margin: 0 auto;
+}
+
+/* Dibujamos las líneas de la cancha con CSS puro sobre el césped */
+.pitch-area {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 20px;
+  /* Eliminamos los degradados previos de círculos y líneas de cal */
+  background: transparent !important; 
+}
+
+/* Reducir el tamaño de los jugadores en pantallas pequeñas */
+@media (max-width: 600px) {
+    .lineup-row {
+        gap: 10px; /* Menos espacio entre jugadores */
+    }
+    
+    .shirt-svg {
+        width: 40px; /* Camisetas más pequeñas */
+        height: 40px;
+    }
+    
+    .shirt-player-name {
+        font-size: 0.55rem; /* Letra más pequeña */
+        padding: 1px 4px;
+    }
+    
+    .flag-container-under {
+        width: 18px;
+        height: 12px;
+    }
+
+    .budget-text {
+        flex-direction: column; /* Dinero arriba, contador abajo */
+        align-items: center;
+        gap: 5px;
+        font-size: 0.9rem;
+    }
+    
+    .budget-bar {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .market-filters {
+        grid-template-columns: 1fr; /* Filtros uno debajo del otro */
+    }
+    
+    .market-card {
+        padding: 10px;
+        flex-direction: column; /* Nombre arriba, precio/botón abajo */
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .player-action {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        align-items: center;
+    }
+}
+
+/* FILAS SIN FONDOS DE COLORES */
+.lineup-row {
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  min-height: 100px;
+  background: transparent !important; /* Eliminamos el fondo rosa/azul/amarillo */
+}
+
+.player-shirt {
+  text-align: center;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.player-shirt:hover {
+  transform: scale(1.2) translateY(-10px);
+}
+
+.shirt-icon {
+  font-size: 3.5rem;
+  filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+}
+
+.player-name {
+  background: rgba(0, 0, 0, 0.7); /* Un poco más oscuro para legibilidad */
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* --- MERCADO DE FICHAJES (AZUL Y GRANDE) --- */
+.market-panel {
+    background: rgba(20, 30, 70, 0.9);
+    border-radius: 15px;
+    padding: 20px;
+    height: 81vh; /* Alinea la altura con la cancha */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Buscador más bonito */
+.market-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.market-filters select {
+  background: #1a2a6c;
+  color: white;
+  border: 1px solid #3b5998;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+.btn-search {
+  grid-column: span 2;
+  background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 114, 255, 0.3);
+  transition: all 0.3s;
+}
+
+.btn-search:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 114, 255, 0.5);
+}
+
+/* Lista de jugadores */
+.market-results {
+    flex: 1;
+    overflow-y: auto; /* Solo esta parte interna tiene scroll */
+    margin-top: 15px;
+}
+
+/* Tarjeta de jugador en el mercado */
+.market-card {
+  background: rgba(255, 255, 255, 0.03);
+  margin-bottom: 12px;
+  padding: 15px 20px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: 0.3s;
+}
+
+.market-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #00c6ff;
+}
+
+.p-name { font-weight: bold; font-size: 1.1rem; color: #fff; }
+.p-detail { font-size: 0.8rem; color: #aaa; }
+.p-price { color: #ffd700; font-family: 'Courier New', Courier, monospace; font-size: 1.2rem; }
+
+/* BOTÓN COMPRAR PREMIUM */
+.btn-buy {
+  background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 10px rgba(46, 204, 113, 0.2);
+}
+
+.btn-buy:hover:not(:disabled) {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+  box-shadow: 0 6px 15px rgba(46, 204, 113, 0.4);
+}
+
+.btn-buy:disabled {
+  background: #555;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Scrollbar personalizada para la tabla azul */
+.market-results::-webkit-scrollbar { width: 6px; }
+.market-results::-webkit-scrollbar-thumb { background: #3b5998; border-radius: 10px; }
+
+.team-shirt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.team-shirt:hover {
+  transform: scale(1.1);
+}
+
+/* Eliminamos el .player-name antiguo para que solo se vea el de TeamShirt */
+.player-shirt > .player-name {
+    display: none; 
+}
+
+.kit-customizer {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 8px;
+    color: white;
+}
+
+.kit-customizer input[type="color"] {
+    border: none;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    background: none;
+}
+
+/* El parche de la bandera en la manga */
+.mini-flag-badge {
+    position: absolute;
+    top: 25px;
+    right: 18px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1.5px solid white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mini-flag-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Mejora de la etiqueta del nombre */
+.player-tag {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -5px;
+}
+
+.team-shirt-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100px;
+}
+
+.shirt-container {
+    transition: transform 0.2s;
+    cursor: pointer;
+    transform: scale(1.1);
+}
+
+.shirt-svg {
+    width: 55px;
+    height: 55px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+/* Etiqueta de información debajo de la camiseta */
+.player-info-tag {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.shirt-player-name {
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 2px solid #61dafb;
+}
+
+/* Contenedor de bandera rectangular */
+.flag-container-under {
+    width: 70px;
+    height: 40px;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.3);
+    background: #333;
+}
+
+.country-flag-rect {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}

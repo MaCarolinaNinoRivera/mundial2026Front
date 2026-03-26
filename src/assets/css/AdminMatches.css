@@ -1,0 +1,203 @@
+.admin-matches-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Formulario Superior Estilizado */
+.match-form-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Grilla de Datos */
+.grid-container {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.matches-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.matches-table th {
+    background: #f8f9fa;
+    padding: 15px;
+    color: #61dafb;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.matches-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+.input-score {
+    width: 50px;
+    padding: 5px;
+    text-align: center;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.status-scheduled { background: #e3f2fd; color: #1976d2; }
+.status-inprogress { background: #fff3e0; color: #ef6c00; }
+.status-finished { background: #e8f5e9; color: #2e7d32; }
+
+
+/* --- MEJORA ESPECÍFICA PARA FECHAS --- */
+
+/* Estilo para el input de fecha en el formulario principal (Creación) */
+input[type="datetime-local"] {
+    appearance: none; /* Quita el estilo nativo de algunos navegadores */
+    background-color: #fcfcfc;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    color: #444;
+    transition: all 0.3s ease;
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+input[type="datetime-local"]:focus {
+    border-color: #61dafb;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(97, 218, 251, 0.15);
+}
+
+/* Estilo para el input de fecha dentro de la tabla (Edición rápida) */
+.input-date-table {
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    color: #666;
+    transition: all 0.2s;
+    cursor: pointer;
+    width: 100%;
+}
+
+.input-date-table:hover {
+    background-color: #f1f1f1;
+    color: #222;
+}
+
+.input-date-table:focus {
+    background-color: #fff;
+    border: 1px solid #61dafb;
+    color: #222;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Personalización del icono del calendario (Webkit) */
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 2px;
+    filter: invert(0.5) sepia(1) saturate(5) hue-rotate(175deg); /* Cambia el color del icono a azul */
+    transition: all 0.2s;
+}
+
+input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+    background-color: rgba(97, 218, 251, 0.1);
+    transform: scale(1.1);
+}
+
+.score-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.input-score {
+    margin-left: 20px;
+    margin-top: 20px;
+    width: 45px;
+    height: 32px;
+    text-align: center;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.input-score:focus {
+    border-color: #61dafb;
+    box-shadow: 0 0 0 2px rgba(97,218,251,0.2);
+    outline: none;
+}
+
+.score-separator {
+    font-weight: bold;
+    font-size: 1rem;
+    color: #666;
+}
+
+.admin-global-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: #fdfdfd;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px dashed #ccc;
+}
+
+.admin-stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+
+.admin-stats-table input[type="number"] {
+    width: 50px;
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+.btn-distribute {
+    background: linear-gradient(135deg, #ffd700, #ffa500);
+    color: #000;
+    font-weight: bold;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}

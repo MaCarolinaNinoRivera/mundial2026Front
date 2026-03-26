@@ -1,17 +1,36 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+import Register from "./components/Users/Register";
+import RulesCard from "./components/RulesCard";
+import PlayerHunt from "./components/Players/PlayerHunt";
+import Trivia from "./components/Trivia/TriviaGame";
+import Predictions from "./components/Predictions/Predictions";
+import Admin from "./components/Admin/AdminMatches";
+import Board from "./components/Board/Leaderboard";
+import Match from "./components/Players/MatchDay";
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+
 root.render(
   <React.StrictMode>
-    <App />
+    <AuthProvider>
+      <Router>
+        <Routes>
+          <Route path="/*" element={<App />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/rules" element={<RulesCard />} />
+          <Route path="/playerHunt" element={<PlayerHunt />} />
+          <Route path="/trivia" element={<Trivia />} />
+          <Route path="/predictions" element={<Predictions />} />
+          <Route path="/matches" element={<Admin />} />
+          <Route path="/leaderboard" element={<Board />} />
+          <Route path="/matchDay" element={<Match />} />
+        </Routes>
+      </Router>
+    </AuthProvider>
   </React.StrictMode>
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
